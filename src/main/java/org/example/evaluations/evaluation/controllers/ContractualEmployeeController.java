@@ -1,5 +1,6 @@
 package org.example.evaluations.evaluation.controllers;
 
+import java.util.Collections;
 import java.util.List;
 
 import org.example.evaluations.evaluation.models.Permission;
@@ -28,10 +29,12 @@ public class ContractualEmployeeController {
 
     @GetMapping("/permissions")
     public ResponseEntity<List<Permission>> getPermission(@RequestParam(required = false) List<String> roles) {
-        List<Permission> list = employeeService.getPermissionsBasedOnRoles(roles);
-        if (list == null) {
-            return ResponseEntity.badRequest().body(null);
+        
+        if (roles == null) {
+            return ResponseEntity.badRequest().body(Collections.emptyList()); // Or return ok with empty list if that's the intended behavior
         }
+        
+        List<Permission> list = employeeService.getPermissionsBasedOnRoles(roles);
         return ResponseEntity.ok(list);
     }
 
