@@ -17,7 +17,7 @@ public class ContractualEmployeeController {
 
     //Implement APIs here...
     @GetMapping("/isOnboarded/email/{email}")
-    public ResponseEntity<Boolean> isOnBoarded(@PathVariable String email, @RequestParam(required = false) Long id) {
+    public ResponseEntity<Boolean> isOnBoarded(@PathVariable String email, @RequestParam(required = false, name= "empId" ) Long id) {
         Boolean res = employeeService.isOnboarded(id, email);
         if (res == null) {
             return ResponseEntity.badRequest().body(false);
