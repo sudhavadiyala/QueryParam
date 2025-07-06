@@ -32,10 +32,10 @@ public class ContractualEmployeeController {
         return ResponseEntity.ok(list);
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<Boolean> get(@RequestParam(required = false) String email, @RequestParam(required = false) String password, @RequestParam(required = false) String name) {
         Boolean isId = employeeService.isIdentityProvided(email, password, name);
-        return ResponseEntity.ok(isId);
+        return ResponseEntity.ok().body(isId);
     }
 
 
