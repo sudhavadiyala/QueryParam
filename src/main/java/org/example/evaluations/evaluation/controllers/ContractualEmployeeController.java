@@ -29,6 +29,9 @@ public class ContractualEmployeeController {
     @GetMapping("/permissions")
     public ResponseEntity<List<Permission>> getPermission(@RequestParam(required = false) List<String> roles) {
         List<Permission> list = employeeService.getPermissionsBasedOnRoles(roles);
+        if (list == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
         return ResponseEntity.ok(list);
     }
 
